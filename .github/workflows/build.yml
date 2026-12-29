@@ -18,10 +18,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
+      - name: Setup Android
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
-      - name: Install Android packages
+      - name: Install Android SDK packages
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
@@ -42,4 +44,5 @@ jobs:
         with:
           name: PR-Social-Assistant-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+
 
